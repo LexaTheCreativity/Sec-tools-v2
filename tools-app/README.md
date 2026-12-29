@@ -50,8 +50,3 @@ names with hyphens.
 
 Restart the app. The tool is on the home page and at `/url_scanner/`.
 In templates, link to a tool's own pages with `url_for('url_scanner.index')`.
-
-## Tools
-
-- **Phishing Email Analyzer**: detection rules based on
-  [phishing-email-analyzer](https://github.com/SankethSubhas/phishing-email-analyzer) by Sanketh Subhas.
