@@ -1,0 +1,6 @@
+services:
+  sec-tools:
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"  # only this computer can reach the app
+    restart: unless-stopped
