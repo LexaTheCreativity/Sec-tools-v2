@@ -1,0 +1,26 @@
+Return-Path: <bounce@mailer.example>
+Received-SPF: fail (sender IP is 203.0.113.9)
+Authentication-Results: mx.example.org; spf=fail; dmarc=fail
+From: "PayPal Security" <security@paypa1.com>
+Reply-To: help@support-desk.example
+To: you@example.org
+Subject: URGENT: account suspended
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset="utf-8"
+
+Dear Customer,
+
+We noticed unusual activity. Action required within 24 hours.
+Click here to verify your account and confirm your password:
+http://203.0.113.9/login
+
+--b1
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+Content-Transfer-Encoding: base64
+
+SGFybWxlc3MgdGV4dA==
+--b1--

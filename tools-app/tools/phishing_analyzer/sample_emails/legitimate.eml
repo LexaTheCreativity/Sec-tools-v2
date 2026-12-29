@@ -1,0 +1,15 @@
+Return-Path: <maya@example.org>
+Received-SPF: pass
+Authentication-Results: mx.example.org; spf=pass; dkim=pass; dmarc=pass
+DKIM-Signature: v=1; a=rsa-sha256; d=example.org; s=mail; bh=x; b=x
+From: Maya <maya@example.org>
+To: you@example.org
+Subject: Notes from Tuesday
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi Sam,
+
+The notes are at https://www.microsoft.com/notes. See you next week.
+
+Maya

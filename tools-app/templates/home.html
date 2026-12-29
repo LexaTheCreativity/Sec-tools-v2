@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Security tools</h1>
+{% for tool in tools %}
+<a class="card tool" href="{{ url_for(tool.blueprint.name ~ '.index') }}">
+  <h2>{{ tool.name }}</h2>
+  <p class="muted">{{ tool.description }}</p>
+</a>
+{% endfor %}
+{% endblock %}

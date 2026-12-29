@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Phishing Email Analyzer{% endblock %}
+{% block content %}
+<h1>Check an email for phishing</h1>
+<p class="muted">Upload an .eml file to check its headers, wording, links and attachments.
+  The file is analyzed on this computer and is not saved.</p>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<form class="card" action="{{ url_for('phishing_analyzer.analyze') }}" method="post" enctype="multipart/form-data">
+  <label for="emailfile">Email file (.eml)</label>
+  <input type="file" id="emailfile" name="emailfile" accept=".eml" required>
+  <button type="submit">Analyze email</button>
+</form>
+{% endblock %}
