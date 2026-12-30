@@ -1,10 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Security tools</h1>
-{% for tool in tools %}
-<a class="card tool" href="{{ url_for(tool.blueprint.name ~ '.index') }}">
-  <h2>{{ tool.name }}</h2>
-  <p class="muted">{{ tool.description }}</p>
-</a>
-{% endfor %}
+<section class="hero">
+  <div>
+    <span class="label">Toolkit</span>
+    <h1>Check it before you trust it.</h1>
+    <p class="muted">Pick a tool to start an analysis.</p>
+  </div>
+</section>
+
+<section class="tools">
+  {% for tool in tools %}
+  <a class="panel tool" href="{{ url_for(tool.blueprint.name ~ '.index') }}">
+    <h2>{{ tool.name }}</h2>
+    <p class="muted">{{ tool.description }}</p>
+    <span>Open tool →</span>
+  </a>
+  {% endfor %}
+</section>
 {% endblock %}

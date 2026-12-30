@@ -1,15 +1,22 @@
 {% extends "base.html" %}
 {% block title %}Phishing Email Analyzer{% endblock %}
 {% block content %}
-<h1>Check an email for phishing</h1>
-<p class="muted">Upload an .eml file to check its headers, wording, links and attachments.
-  The file is analyzed on this computer and is not saved.</p>
+<section class="hero">
+  <div>
+    <span class="label">Phishing email analyzer</span>
+    <h1>Check an email for phishing</h1>
+    <p class="muted">Upload an .eml file to check its headers, wording, links and attachments.</p>
+  </div>
+</section>
 
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 
-<form class="card" action="{{ url_for('phishing_analyzer.analyze') }}" method="post" enctype="multipart/form-data">
-  <label for="emailfile">Email file (.eml)</label>
-  <input type="file" id="emailfile" name="emailfile" accept=".eml" required>
-  <button type="submit">Analyze email</button>
-</form>
+<section class="panel">
+  <div class="panel-head"><h2><label for="emailfile">Email file</label></h2><span class="label">.eml, up to 25 MB</span></div>
+  <form class="panel-body" action="{{ url_for('phishing_analyzer.analyze') }}" method="post" enctype="multipart/form-data">
+    <input type="file" id="emailfile" name="emailfile" accept=".eml" required>
+    <button class="button" type="submit">Analyze email</button>
+    <p class="muted">The email is analyzed in memory and is not saved.</p>
+  </form>
+</section>
 {% endblock %}

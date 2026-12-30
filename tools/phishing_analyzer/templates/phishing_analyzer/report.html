@@ -2,61 +2,86 @@
 {% block title %}Report: {{ filename }}{% endblock %}
 {% block content %}
 {% set headers = report.email_headers %}
-<section class="card verdict {{ report.risk_level|lower }}">
-  <p class="muted">{{ filename }}</p>
-  <h1>{{ report.verdict }}</h1>
-  <p class="score"><strong>{{ report.risk_score }}</strong> / 100 risk score</p>
-  <progress max="100" value="{{ report.risk_score }}" aria-label="Risk score"></progress>
-</section>
-
-<section class="card">
-  <h2>Indicators found ({{ report.indicators|length }})</h2>
-  {% for f in report.indicators %}
-  <div class="indicator">
-    <span class="badge {{ f.severity|lower }}">{{ f.severity }}</span>
-    <div><strong>{{ f.indicator }}</strong><p class="muted">{{ f.detail }}</p></div>
-    <span class="points">+{{ f.score }}</span>
+{% set level = report.risk_level|lower %}
+<section class="hero">
+  <div>
+    <span class="badge {{ level }}">{{ report.risk_level }}</span> <span class="label">Risk level</span>
+    <h1>{{ report.verdict.split(" ", 1)[1] }}</h1>
+    <p class="muted">{{ filename }}</p>
   </div>
-  {% else %}
-  <p>No phishing indicators detected.</p>
-  {% endfor %}
+  <div class="actions">
+    <button class="button" id="download" type="button">Download JSON</button>
+    <a class="button quiet" href="{{ url_for('phishing_analyzer.index') }}">Analyze another</a>
+  </div>
 </section>
 
-<section class="card">
-  <h2>Email headers</h2>
-  <dl>
-    <dt>From</dt><dd>{{ headers.from or "Not present" }}</dd>
-    <dt>Reply-To</dt><dd>{{ headers.reply_to or "Same as From" }}</dd>
-    <dt>Return-Path</dt><dd>{{ headers.return_path or "Not present" }}</dd>
-    <dt>SPF</dt><dd>{{ headers.spf }}</dd>
-    <dt>DKIM</dt><dd>{{ headers.dkim }}</dd>
-    <dt>DMARC</dt><dd>{{ headers.dmarc }}</dd>
-    <dt>Hops</dt><dd>{{ headers.received_hops }} mail servers</dd>
-  </dl>
-</section>
+<div class="columns">
+  <div class="stack">
+    <section class="panel">
+      <div class="panel-head"><h2>Indicators</h2><span class="label">{{ report.indicators|length }} found</span></div>
+      {% for f in report.indicators %}
+      <div class="indicator">
+        <span class="badge {{ f.severity|lower }}">{{ f.severity }}</span>
+        <div><strong>{{ f.indicator }}</strong><p class="muted">{{ f.detail }}</p></div>
+        <span class="points">+{{ f.score }}</span>
+      </div>
+      {% else %}
+      <p class="panel-body">No phishing indicators detected.</p>
+      {% endfor %}
+    </section>
 
-{% if report.urls_found %}
-<section class="card">
-  <h2>URLs (first {{ report.urls_found|length }})</h2>
-  <p class="muted">Shown as text on purpose. Don't open them.</p>
-  <ul>{% for url in report.urls_found %}<li><code>{{ url }}</code></li>{% endfor %}</ul>
-</section>
-{% endif %}
+    {% if report.urls_found %}
+    <section class="panel">
+      <div class="panel-head"><h2>Links</h2><span class="label">Do not open. First 10 shown</span></div>
+      <ul class="panel-body list">{% for url in report.urls_found %}<li><code>{{ url }}</code></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
 
-{% if report.attachments %}
-<section class="card">
-  <h2>Attachments ({{ report.attachments|length }})</h2>
-  <ul>{% for a in report.attachments %}<li><code>{{ a.filename }}</code> ({{ a.type }})</li>{% endfor %}</ul>
-</section>
-{% endif %}
+    {% if report.attachments %}
+    <section class="panel">
+      <div class="panel-head"><h2>Attachments</h2><span class="label">{{ report.attachments|length }} found</span></div>
+      <ul class="panel-body list">{% for a in report.attachments %}<li><code>{{ a.filename }}</code> <span class="muted">{{ a.type }}</span></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+  </div>
 
-<div class="actions">
-  <button id="download" type="button">Download JSON report</button>
-  <a href="{{ url_for('phishing_analyzer.index') }}">Analyze another email</a>
+  <div class="stack side">
+    <section class="panel">
+      <div class="panel-head"><h2>Risk score</h2></div>
+      <div class="panel-body {{ level }}">
+        <div class="gauge">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="54"/>
+            {% if report.risk_score %}<circle class="value" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="{{ report.risk_score }} 100"/>{% endif %}
+          </svg>
+          <div><strong>{{ report.risk_score }}</strong><span class="label">/ 100</span></div>
+        </div>
+        <dl class="rows">
+          {% for severity in ["critical", "high", "medium", "low"] %}
+          <div><dt class="label">{{ severity }}</dt><dd>{{ report.summary[severity] }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Email headers</h2></div>
+      <dl class="panel-body rows">
+        <div><dt class="label">From</dt><dd>{{ headers.from or "Not present" }}</dd></div>
+        <div><dt class="label">Reply-To</dt><dd>{{ headers.reply_to or "Same as From" }}</dd></div>
+        <div><dt class="label">Return-Path</dt><dd>{{ headers.return_path or "Not present" }}</dd></div>
+        <div><dt class="label">SPF</dt><dd>{{ headers.spf }}</dd></div>
+        <div><dt class="label">DKIM</dt><dd>{{ headers.dkim }}</dd></div>
+        <div><dt class="label">DMARC</dt><dd>{{ headers.dmarc }}</dd></div>
+        <div><dt class="label">Hops</dt><dd>{{ headers.received_hops }}</dd></div>
+      </dl>
+    </section>
+  </div>
 </div>
 
+<script id="report-data" type="application/json">{{ report|tojson }}</script>
 <script>
-  const report = {{ report|tojson }};
+  const report = JSON.parse(document.getElementById("report-data").textContent);
   document.getElementById("download").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
     const link = document.createElement("a");

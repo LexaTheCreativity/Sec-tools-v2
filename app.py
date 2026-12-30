@@ -10,10 +10,15 @@ for tool in TOOLS:
     app.register_blueprint(tool["blueprint"], url_prefix=f"/{tool['blueprint'].name}")
 
 
+@app.context_processor
+def add_tools():
+    """Make the tool list available to every page, for the navigation bar."""
+    return {"tools": TOOLS}
+
+
 @app.get("/")
 def home():
-    return render_template("home.html", tools=TOOLS)
-
+    return render_template("home.html")
 
 if __name__ == "__main__":
     # 127.0.0.1 means only this computer can reach the app.
