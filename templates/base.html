@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Sec Tools{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='matrix.js') }}" defer></script>
 </head>
 <body>
+  <canvas id="matrix" aria-hidden="true"></canvas>
   <header>
     <div class="wrap">
       <a class="brand" href="{{ url_for('home') }}">
@@ -26,6 +28,6 @@
     </div>
   </nav>
   <main class="wrap">{% block content %}{% endblock %}</main>
-  <footer class="label">Sec Tools</footer>
+  <footer class="label">Sec Tools - All rigths reserved</footer>
 </body>
 </html>
